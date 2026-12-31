@@ -1,0 +1,2 @@
+image: shop-app:latest
+replicas: 1

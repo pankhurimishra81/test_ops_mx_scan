@@ -1,0 +1,49 @@
+openapi: 3.0.3
+info: {title: Sample shop, version: "1.0"}
+servers: [{url: "http://127.0.0.1:8080"}]
+paths:
+  /health:
+    get: {responses: {"200": {description: OK}}}
+  /products:
+    get:
+      parameters: [{name: q, in: query, schema: {type: string}, example: Pen}]
+      responses: {"200": {description: Matching products}}
+  /products/{product_id}:
+    get:
+      parameters: [{name: product_id, in: path, required: true, schema: {type: integer}, example: 1}]
+      responses: {"200": {description: One product}, "404": {description: Not found}}
+  /hello:
+    get:
+      parameters: [{name: name, in: query, schema: {type: string}, example: Asha}]
+      responses: {"200": {description: Greeting}}
+  /exports:
+    get:
+      parameters: [{name: file, in: query, schema: {type: string}, example: sample.csv}]
+      responses: {"200": {description: File}}
+  /ping:
+    get:
+      parameters: [{name: host, in: query, schema: {type: string}, example: 127.0.0.1}]
+      responses: {"200": {description: Result}}
+  /preview:
+    get:
+      parameters: [{name: url, in: query, schema: {type: string}, example: "http://127.0.0.1:8080/health"}]
+      responses: {"200": {description: Page text}}
+  /go:
+    get:
+      parameters: [{name: next, in: query, schema: {type: string}, example: /health}]
+      responses: {"302": {description: Redirect}}
+  /cart/restore:
+    post:
+      requestBody: {content: {text/plain: {schema: {type: string}}}}
+      responses: {"200": {description: Cart size}}
+  /settings:
+    post:
+      requestBody: {content: {application/yaml: {schema: {type: string}}}}
+      responses: {"200": {description: Settings}}
+  /users:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, properties: {email: {type: string}, password: {type: string}}}
+      responses: {"201": {description: Created}}
