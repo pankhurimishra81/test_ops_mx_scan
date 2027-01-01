@@ -11,6 +11,6 @@
     "moment": "2.29.1"
   },
   "devDependencies": {
-    "minimist": "1.2.5"
+    "minimist": "1.2.6"
   }
 }
